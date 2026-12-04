@@ -48,12 +48,7 @@ function Snow() {
   return <canvas id="snow" ref={ref} aria-hidden="true" />;
 }
 
-export default function Calendar({
-  title, subtitle, brand, data,
-  offset = 0,        // décale l'ordre des 6 modèles de cartes
-  theme = "enag",    // "enag" (fond vert) ou "zakir" (fond rouge)
-  year = 2026,
-}) {
+export default function Calendar({ title, subtitle, brand, data, offset = 0, theme = "zakir", year = 2026 }) {
   const preview = readPreview();
   const today = preview ? preview.today : getToday(year);
   const [sel, setSel] = useState(preview?.sel ?? today);
@@ -67,44 +62,46 @@ export default function Calendar({
         ))}
       </div>
       <main>
-        <h1>{title}</h1>
-        <p className="sub">{subtitle}</p>
+        {title && <h1>{title}</h1>}
+        {subtitle && <p className="sub">{subtitle}</p>}
 
         <div aria-live="polite">
-          {/* key={sel} : l'animation du cadeau se rejoue à chaque changement de carte */}
+          {/* key={sel} : les portes se rouvrent à chaque changement de carte */}
           <div className="stage" key={sel}>
             {sel < 1 ? (
               <div className="card t0">
-                <div className="in">
-                  <div className="w">Bientôt</div>
-                  <p className="m">La première carte s’ouvre le 1er décembre. Revenez ce jour-là.</p>
-                </div>
+                <div className="w">Bientôt</div>
+                <p className="m">La première carte s’ouvre le 1er décembre. Revenez ce jour-là.</p>
               </div>
             ) : (
               <div className={`card t${(sel - 1 + offset) % 6}`}>
-                <div className="in">
-                  <div className="d">{sel} décembre</div>
-                  <div className="w">{data[sel - 1][0]}</div>
-                  <p className="m">{data[sel - 1][1]}</p>
-                  <div className="br">{brand}</div>
-                </div>
+                <div className="d">{sel} décembre</div>
+                <div className="w">{data[sel - 1][0]}</div>
+                <p className="m">{data[sel - 1][1]}</p>
+                {brand && <div className="br">{brand}</div>}
               </div>
             )}
-            <div className="gift" aria-hidden="true">
-              <div className="lid">🎀</div>
-              <div className="bx" />
+            <div className="doors" aria-hidden="true">
+              <div className="dl" />
+              <div className="dr" />
             </div>
           </div>
         </div>
 
-        <h2 className="sec">Les cartes des jours précédents</h2>
-        <div className="grid">
+        <h2 className="sec">La couronne des jours</h2>
+        <div className="wreath">
+          <div className="ring" aria-hidden="true" />
+          <div className="mid" aria-hidden="true">
+            <small>Décembre</small>
+            <b>{sel || "·"}</b>
+          </div>
           {data.map((_, i) => {
             const d = i + 1, locked = d > today;
             return (
               <button
                 key={d}
-                className={"c" + (locked ? " lock" : "") + (d === sel ? " sel" : "")}
+                className={"dd" + (locked ? " lock" : "") + (d === sel ? " sel" : "") + (d === today ? " tod" : "")}
+                style={{ "--a": `${(i * 360) / 31 - 90}deg` }}
                 aria-label={`Jour ${d}${locked ? ", verrouillé" : ""}`}
                 onClick={() => !locked && setSel(d)}
               >
@@ -112,6 +109,7 @@ export default function Calendar({
               </button>
             );
           })}
+          <div className="bow" aria-hidden="true">🎀</div>
         </div>
       </main>
     </div>

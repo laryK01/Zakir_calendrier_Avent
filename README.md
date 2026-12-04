@@ -1,6 +1,6 @@
 # Zakir · Calendrier de l'Avent du leadership (React)
 
-Projet complet et indépendant (ne contient que le calendrier Zakir).
+Modèle "couronne de l’Avent + portes qui s’ouvrent". Projet complet et indépendant (ne contient que le calendrier Zakir).
 
 ## Lancer
 ```bash
