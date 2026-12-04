@@ -1,0 +1,45 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;500&display=swap");
+.cal{--red:#c8102e;--grn:#0f6b43;--gld:#f2c14e;--cr:#fff6e5;color-scheme:dark;box-sizing:border-box}
+.cal *{box-sizing:border-box}
+.cal.zakir{--b1:#3a0610;--b2:#8c1226}
+.cal{margin:0;color:var(--cr);font:400 16px/1.5 Outfit,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background:radial-gradient(120% 80% at 50% 0,var(--b2),var(--b1))}
+.cal #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.cal .lights{display:flex;justify-content:space-between;padding:0 6px;position:relative;z-index:1;border-top:3px solid var(--gld)}
+.cal .lights i{width:11px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:-2px;background:var(--c);box-shadow:0 0 12px var(--c);animation:tw 2.2s ease-in-out infinite;animation-delay:calc(var(--i)*.17s)}
+@keyframes tw{50%{opacity:.3}}
+main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:24px 16px 48px;text-align:center}
+h1{font:800 clamp(28px,7vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 6px;color:var(--gld)}
+.cal .sub{margin:0 auto 22px;max-width:44ch;opacity:.9}
+.cal .card{--cb:#c8102e;--cf:#fff;--ca:#ffe08a;--bd:#f2c14e;--pt:none;--o1:"🎄";--o2:"🔔";position:relative;max-width:420px;margin:0 auto 30px;padding:46px 28px 28px;border:4px solid var(--bd);border-radius:26px;background:var(--pt),var(--cb);color:var(--cf);box-shadow:0 14px 30px rgba(0,0,0,.28);overflow:hidden;opacity:0;animation:rise 1s 1.1s cubic-bezier(.2,.8,.2,1) forwards}
+.cal .card::before,.cal .card::after{position:absolute;top:10px;font-size:26px;animation:bob 3s ease-in-out infinite}
+.cal .card::before{content:var(--o1);left:16px}.card::after{content:var(--o2);right:16px;animation-delay:-1.5s}
+@keyframes bob{50%{transform:translateY(-5px) rotate(8deg)}}
+.cal .d{font-weight:500;opacity:.9}
+.cal .w{font:800 clamp(34px,10vw,50px)/1.05 Fraunces,Georgia,serif;margin:10px 0 14px;color:var(--ca)}
+.cal .m{margin:0 0 20px;font-size:18px}
+.cal .br{font-size:13px;opacity:.8}
+.cal .t0{--cb:#fff;--cf:#33242a;--ca:#b3263b;--bd:#e9c9ce;--pt:radial-gradient(circle at 20% 80%,rgba(200,16,46,.08) 0 5px,transparent 6px),radial-gradient(circle at 80% 60%,rgba(200,16,46,.06) 0 8px,transparent 9px)}
+.cal .t1{--cb:#fff;--cf:#1f3329;--ca:#25744d;--bd:#c5e0d0;--o1:"⭐";--o2:"🎄";--pt:radial-gradient(rgba(15,107,67,.12) 1.5px,transparent 2px) 0 0/22px 22px}
+.cal .t2{--cb:#fff;--cf:#33242a;--ca:#b3263b;--bd:#e9c9ce;--o1:"🎁";--o2:"🍬";--pt:repeating-linear-gradient(135deg,#f0b9bd 0 14px,#fff 14px 28px) top/100% 20px no-repeat}
+.cal .t3{--cb:#fff;--cf:#3a2c14;--ca:#9a5a14;--bd:#efd9a0;--o1:"🎀";--o2:"⭐";--pt:linear-gradient(#f2d78a,#f2d78a) top/100% 14px no-repeat}
+.cal .t4{--cb:#fff;--cf:#1f3329;--ca:#25744d;--bd:#c5e0d0;--o1:"🦌";--o2:"🔔";--pt:repeating-linear-gradient(135deg,#bfe0cc 0 14px,#fff 14px 28px) top/100% 20px no-repeat}
+.cal .t5{--cb:#fff;--cf:#33242a;--ca:#9a5a14;--bd:#e3c46c;--o1:"🕯️";--o2:"✨";--pt:radial-gradient(circle at 15% 25%,#e3c46c 0 2px,transparent 3px),radial-gradient(circle at 85% 70%,#e3c46c 0 2px,transparent 3px),radial-gradient(circle at 60% 15%,#e3c46c 0 1.5px,transparent 2.5px);text-align:left;border-style:double;border-width:7px}
+.cal .stage{position:relative;max-width:420px;margin:0 auto 30px}
+.cal .stage .card{margin:0 auto}
+.cal .gift{position:absolute;left:50%;top:50%;width:150px;height:130px;margin:-65px 0 0 -75px;z-index:3;pointer-events:none;animation:shk .5s ease-in-out,gone .4s 1.5s forwards}
+.cal .bx{position:absolute;bottom:0;left:0;right:0;height:85px;border-radius:8px;background:#d46a76;box-shadow:inset 0 -10px 0 rgba(0,0,0,.1)}
+.cal .bx::before,.cal .lid::before{content:"";position:absolute;left:50%;margin-left:-11px;top:0;bottom:0;width:22px;background:#f4dc92}
+.cal .lid{position:absolute;top:18px;left:-8px;right:-8px;height:42px;border-radius:8px;background:#e07f8a;z-index:2;display:flex;align-items:center;justify-content:center;font-size:30px;animation:lid 1s .5s cubic-bezier(.5,0,.3,1) forwards}
+@keyframes shk{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}}
+@keyframes lid{to{transform:translateY(-120px) rotate(-22deg);opacity:0}}
+@keyframes gone{to{opacity:0;transform:scale(.8)}}
+@keyframes rise{from{transform:translateY(70px) scale(.5);opacity:0}to{transform:none;opacity:1}}
+.cal .sec{font:600 20px Fraunces,Georgia,serif;margin:0 0 12px;color:var(--gld)}
+.cal .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:9px}
+@media(min-width:620px){.cal .grid{grid-template-columns:repeat(8,1fr)}}
+.cal .c{aspect-ratio:1;border-radius:50%;border:3px solid #fff3cf;color:#4a2f0c;font:800 19px Fraunces,Georgia,serif;cursor:pointer;position:relative;background:#e8bb55}
+.cal .c:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.cal .c.sel{box-shadow:0 0 0 4px #fff,0 0 18px var(--gld)}
+.cal .c.lock{background:rgba(255,255,255,.1)!important;border-color:rgba(255,255,255,.25);opacity:.55;cursor:default}
+.cal .c.lock::after{content:"🔒";position:absolute;right:-1px;bottom:-2px;font-size:11px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.card{opacity:1!important}.gift{display:none}}
