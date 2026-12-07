@@ -1,17 +1,18 @@
 @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@400;500&display=swap");
-.cal{--gld:#f2c14e;--cr:#fff6e5;--b1:#3a0610;--b2:#8c1226;color-scheme:dark;box-sizing:border-box;margin:0;color:var(--cr);font:400 16px/1.5 Outfit,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background:radial-gradient(120% 80% at 50% 0,var(--b2),var(--b1))}
+.cal{--gld:#b9d8f3;--cr:#f5f9fe;--b1:#071f3b;--b2:#0b4a83;color-scheme:dark;box-sizing:border-box;margin:0;color:var(--cr);font:400 16px/1.5 Outfit,system-ui,sans-serif;min-height:100vh;overflow-x:hidden;background:radial-gradient(120% 80% at 50% 0,var(--b2),var(--b1))}
 .cal *{box-sizing:border-box}
 .cal #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .cal .lights{display:flex;justify-content:space-between;padding:0 6px;position:relative;z-index:1;border-top:3px solid var(--gld)}
 .cal .lights i{width:11px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:-2px;background:var(--c);box-shadow:0 0 12px var(--c);animation:tw 2.2s ease-in-out infinite;animation-delay:calc(var(--i)*.17s)}
 @keyframes tw{50%{opacity:.3}}
 .cal main{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:24px 16px 48px;text-align:center}
-.cal h1{font:800 clamp(28px,7vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 6px;color:var(--gld)}
+.cal .logo{display:block;width:clamp(170px,42vw,220px);aspect-ratio:1.24;object-fit:cover;object-position:center;margin:0 auto 12px;border:3px solid #fff;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(0,0,0,.24)}
+.cal h1{font:800 clamp(26px,7vw,44px)/1.1 Fraunces,Georgia,serif;margin:0 0 6px;color:var(--gld)}
 .cal .sub{margin:0 auto 22px;max-width:44ch;opacity:.9}
 .cal .sec{font:600 20px Fraunces,Georgia,serif;margin:0 0 14px;color:var(--gld)}
 .cal .stage{position:relative;max-width:420px;margin:0 auto 36px}
 /* Carte blanche élégante avec filet intérieur */
-.cal .card{--g:#e3c46c;--ca:#b3263b;--cf:#33242a;--o1:"✦";--o2:"❄️";position:relative;margin:0 auto;padding:42px 28px 26px;border-radius:12px;background:#fff;color:var(--cf);box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px var(--g),0 14px 30px rgba(0,0,0,.3)}
+.cal .card{--g:#b9d8f3;--ca:#0b3d70;--cf:#17324e;--o1:"✦";--o2:"❄️";position:relative;margin:0 auto;padding:42px 28px 26px;border-radius:12px;background:#fff;color:var(--cf);box-shadow:inset 0 0 0 8px #fff,inset 0 0 0 10px var(--g),0 14px 30px rgba(0,0,0,.3)}
 .cal .card::before,.cal .card::after{position:absolute;top:18px;font-size:20px}
 .cal .card::before{content:var(--o1);left:24px}
 .cal .card::after{content:var(--o2);right:24px}
@@ -20,15 +21,15 @@
 .cal .w::after{content:"";display:block;width:56px;height:3px;margin:14px auto 0;border-radius:2px;background:var(--g)}
 .cal .m{margin:0 0 18px;font-size:18px}
 .cal .br{font-size:13px;opacity:.65}
-.cal .t0{--g:#e3c46c;--ca:#b3263b;--o1:"✦";--o2:"❄️"}
-.cal .t1{--g:#8fcaa6;--ca:#25744d;--o1:"🌟";--o2:"🎄"}
-.cal .t2{--g:#e3c46c;--ca:#9a5a14;--o1:"🔔";--o2:"🕯️"}
-.cal .t3{--g:#e9b4bc;--ca:#8c1226;--o1:"🎀";--o2:"❄️"}
-.cal .t4{--g:#8fcaa6;--ca:#0f6b43;--o1:"🕊️";--o2:"🌟"}
-.cal .t5{--g:#e3c46c;--ca:#c8102e;--o1:"🎁";--o2:"🔔"}
+.cal .t0{--g:#b9d8f3;--ca:#0b3d70;--o1:"✦";--o2:"❄️"}
+.cal .t1{--g:#a9c9e8;--ca:#1c6098;--o1:"🌟";--o2:"❄️"}
+.cal .t2{--g:#d5e8f8;--ca:#315f87;--o1:"🔔";--o2:"🕯️"}
+.cal .t3{--g:#8ebbe2;--ca:#0b4a83;--o1:"✧";--o2:"❄️"}
+.cal .t4{--g:#c4def4;--ca:#164e7d;--o1:"🕊️";--o2:"🌟"}
+.cal .t5{--g:#a9c9e8;--ca:#0b3d70;--o1:"🎁";--o2:"🔔"}
 /* Portes qui s'ouvrent sur la carte */
 .cal .doors{position:absolute;inset:0;z-index:3;pointer-events:none;perspective:900px;animation:gone .3s 1.7s forwards}
-.cal .dl,.cal .dr{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(#a8142c,#7d0f22);border:3px solid var(--gld);box-shadow:inset 0 0 0 8px rgba(0,0,0,.12)}
+.cal .dl,.cal .dr{position:absolute;top:0;bottom:0;width:50%;background:linear-gradient(#1b5b91,#0b3156);border:3px solid var(--gld);box-shadow:inset 0 0 0 8px rgba(0,0,0,.12)}
 .cal .dl{left:0;border-radius:12px 0 0 12px;transform-origin:left center;animation:ol 1s .6s cubic-bezier(.6,0,.3,1) forwards}
 .cal .dr{right:0;border-radius:0 12px 12px 0;transform-origin:right center;animation:or 1s .6s cubic-bezier(.6,0,.3,1) forwards}
 .cal .dl::after,.cal .dr::after{content:"";position:absolute;top:50%;width:12px;height:12px;margin-top:-6px;border-radius:50%;background:var(--gld)}
@@ -39,15 +40,55 @@
 @keyframes gone{to{opacity:0}}
 /* Couronne de l'Avent : 31 jours sur un cercle */
 .cal .wreath{--W:min(400px,94vw);position:relative;width:var(--W);height:var(--W);margin:0 auto}
-.cal .ring{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#12805a 0 7deg,#0b5a3c 7deg 14deg);-webkit-mask:radial-gradient(circle closest-side,transparent 58%,#000 59%);mask:radial-gradient(circle closest-side,transparent 58%,#000 59%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.cal .ring{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#1b5b91 0 7deg,#0b3156 7deg 14deg);-webkit-mask:radial-gradient(circle closest-side,transparent 58%,#000 59%);mask:radial-gradient(circle closest-side,transparent 58%,#000 59%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.35))}
 .cal .mid{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;line-height:1}
 .cal .mid small{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .cal .mid b{font:800 calc(var(--W)*.2)/1 Fraunces,Georgia,serif;color:var(--gld);margin-top:6px}
-.cal .dd{position:absolute;left:50%;top:50%;width:calc(var(--W)*.072);height:calc(var(--W)*.072);margin:calc(var(--W)*-.036) 0 0 calc(var(--W)*-.036);padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff0bd,#e8bb55 60%,#c0912f);color:#4a2f0c;font:800 clamp(10px,3vw,12px) Fraunces,Georgia,serif;cursor:pointer;transform:rotate(var(--a)) translateX(calc(var(--W)*.395)) rotate(calc(var(--a)*-1)) scale(var(--s,1))}
+.cal .dd{position:absolute;left:50%;top:50%;width:calc(var(--W)*.072);height:calc(var(--W)*.072);margin:calc(var(--W)*-.036) 0 0 calc(var(--W)*-.036);padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#b9d8f3 60%,#6ba4d5);color:#0b3156;font:800 clamp(10px,3vw,12px) Fraunces,Georgia,serif;cursor:pointer;transform:rotate(var(--a)) translateX(calc(var(--W)*.395)) rotate(calc(var(--a)*-1)) scale(var(--s,1))}
 .cal .dd:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .cal .dd.sel{--s:1.3;box-shadow:0 0 0 3px #fff,0 0 12px var(--gld);z-index:2}
 .cal .dd.tod{animation:pu 1.8s ease-in-out infinite}
 @keyframes pu{50%{box-shadow:0 0 0 6px rgba(255,255,255,.35)}}
 .cal .dd.lock{background:rgba(255,255,255,.22);color:#fff;opacity:.6;cursor:default}
-.cal .bow{position:absolute;left:50%;bottom:-6px;margin-left:-26px;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
+.cal .bow{position:absolute;left:50%;bottom:-6px;margin-left:-26px;color:#b9d8f3;font-size:52px;line-height:1;filter:drop-shadow(0 3px 4px rgba(0,0,0,.4))}
 @media(prefers-reduced-motion:reduce){.cal *{animation:none!important;transition:none!important}.cal .doors{display:none}}
+
+.cal main{display:flex;flex-direction:column;max-width:1100px;min-height:calc(100vh - 18px);min-height:calc(100svh - 18px);padding:8px clamp(14px,3vw,32px) 12px}
+.cal .cal-header{display:flex;align-items:center;justify-content:center;gap:clamp(10px,2vw,20px);margin:0 0 4px}
+.cal .logo{flex:none;width:clamp(90px,13vw,150px);margin:0;aspect-ratio:1.24}
+.cal .heading{text-align:left}
+.cal h1{font-size:clamp(24px,3.8vw,40px);margin:0}
+.cal .sub{margin:3px 0 0;font-size:14px}
+.cal .calendar-layout{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:center;justify-items:center;flex:1;min-height:0;gap:clamp(16px,4vw,48px)}
+.cal .day-panel,.cal .wreath-panel{width:100%}
+.cal .day-panel{max-width:420px}
+.cal .stage{margin:0}
+.cal .wreath-panel{display:flex;flex-direction:column;align-items:center}
+.cal .sec{margin:0 0 6px}
+.cal .wreath{--W:min(400px,42vw,calc(100svh - 190px));margin:0}
+.cal .card{padding:32px 24px 20px}
+.cal .w{font-size:clamp(30px,5vw,44px);margin:10px 0 12px}
+.cal .m{font-size:16px;margin-bottom:12px}
+.cal .bow{font-size:42px}
+
+@media(max-width:700px){
+  .cal main{padding:8px 12px 10px}
+  .cal .cal-header{justify-content:flex-start;gap:10px}
+  .cal .logo{width:clamp(76px,20vw,108px);border-width:2px;border-radius:8px}
+  .cal h1{font-size:clamp(20px,5.5vw,28px)}
+  .cal .sub{font-size:12px}
+  .cal .calendar-layout{display:flex;flex-direction:column;justify-content:space-evenly;gap:6px}
+  .cal .day-panel{max-width:480px}
+  .cal .wreath-panel{flex:none}
+  .cal .sec{font-size:17px;margin-bottom:2px}
+  .cal .wreath{--W:min(94vw,max(150px,calc((100svh - 390px)*.9)))}
+  .cal .card{padding:22px 18px 14px}
+  .cal .card::before,.cal .card::after{top:10px;font-size:16px}
+  .cal .card::before{left:16px}
+  .cal .card::after{right:16px}
+  .cal .d{font-size:12px}
+  .cal .w{font-size:clamp(27px,8vw,38px);margin:8px 0}
+  .cal .w::after{margin-top:8px}
+  .cal .m{font-size:clamp(14px,4vw,16px);margin-bottom:6px}
+  .cal .bow{font-size:34px}
+}

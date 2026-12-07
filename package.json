@@ -1,8 +1,10 @@
 {
   "name": "zakir-calendrier-avent",
-  "private": true,
   "version": "1.0.0",
-  "type": "module",
+  "dependencies": {
+    "package-a": "^1.0.0",
+    "package-b": "^2.0.0"
+  },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
